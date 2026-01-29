@@ -6,12 +6,282 @@
     <title>Tenangin.id - Konsultasi Psikologi Gratis</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --gradient-primary: linear-gradient(135deg, #e74c3c 0%, #3498db 100%);
             --color-red: #e74c3c;
             --color-blue: #3498db;
+            --color-dark: #2c3e50;
         }
+        
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .gradient-bg {
+            background: var(--gradient-primary);
+        }
+
+        /* ========== LOGIN STYLES ========== */
+        #loginOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.95) 0%, rgba(52, 152, 219, 0.95) 100%);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 24px;
+            padding: 50px 40px;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .login-header .logo-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .login-header .logo-circle i {
+            font-size: 40px;
+            color: white;
+        }
+
+        .login-header h2 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: #7f8c8d;
+            font-size: 15px;
+        }
+
+        /* Google Sign In Button */
+        .google-btn {
+            width: 100%;
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+        }
+
+        .google-btn:hover {
+            border-color: #4285f4;
+            background: #f8f9ff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(66, 133, 244, 0.2);
+        }
+
+        .google-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .divider {
+            text-align: center;
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            position: relative;
+            color: #95a5a6;
+            font-size: 14px;
+        }
+
+        /* Profile Form */
+        .profile-form {
+            display: none;
+        }
+
+        .profile-form.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .form-floating {
+            margin-bottom: 20px;
+        }
+
+        .form-floating input,
+        .form-floating select {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-floating input:focus,
+        .form-floating select:focus {
+            border-color: var(--color-blue);
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-floating label {
+            padding: 1rem 16px;
+            color: #7f8c8d;
+        }
+
+        .date-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .date-inputs select {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .date-inputs select:focus {
+            border-color: var(--color-blue);
+            outline: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--gradient-primary);
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* User Info Display */
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .user-info.active {
+            display: flex;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-name {
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ========== ORIGINAL STYLES ========== */
         .hero-section {
             background-image: url('assets/bg1.jpg');
             background-size: cover;
@@ -28,41 +298,17 @@
             inset: 0;
             background: rgba(0, 0, 0, 0.4);
             backdrop-filter: blur(2px);
-            z-index: -1;
+            z-index: 0;
         }
 
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow-x: hidden;
-        }
-
-        .gradient-bg {
-            background: var(--gradient-primary);
+        .hero-section * {
+            position: relative;
+            z-index: 1;
         }
 
         .navbar {
             background: var(--gradient-primary);
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .hero-section {
-            background: var(--gradient-primary);
-            color: white;
-            padding: 100px 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,0 L1200,0 L1200,120 Q600,60 0,120 Z" fill="rgba(255,255,255,0.1)"/></svg>');
-            opacity: 0.3;
         }
 
         .btn-custom {
@@ -297,45 +543,91 @@
         }
 
         @media (max-width: 768px) {
-
-        .hero-section {
+            .hero-section {
                 padding: 60px 0;
             }
             
-        .message-bubble {
+            .message-bubble {
                 max-width: 85%;
             }
 
+            .login-container {
+                padding: 40px 25px;
+            }
         }
-        .hero-section {
-    background-image: url('images/bg1.png'); /* ganti sesuai gambar kamu */
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    position: relative;
-    padding: 140px 20px;
-    color: #fff;
-}
-
-/* Overlay gelap + blur */
-.hero-section::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.4); /* gelap sedang */
-    backdrop-filter: blur(3px); /* blur halus */
-    z-index: 0;
-}
-
-.hero-section * {
-    position: relative;
-    z-index: 1;
-}
-
     </style>
-
 </head>
 <body>
+    <!-- Login Overlay -->
+    <div id="loginOverlay">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo-circle">
+                    <i class="fas fa-heart-pulse"></i>
+                </div>
+                <h2>Selamat Datang</h2>
+                <p>Silakan login untuk melanjutkan</p>
+            </div>
+
+            <!-- Google Sign In -->
+            <div id="googleSignInSection">
+                <button class="google-btn" onclick="handleGoogleSignIn()">
+                    <svg class="google-icon" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    <span>Lanjutkan dengan Google</span>
+                </button>
+
+                <div class="divider">
+                    <span>atau isi data diri Anda</span>
+                </div>
+            </div>
+
+            <!-- Profile Form -->
+            <form id="profileForm" class="profile-form" onsubmit="handleProfileSubmit(event)">
+                <div class="form-floating">
+                    <input type="text" class="form-control" id="fullName" placeholder="Nama Lengkap" required>
+                    <label for="fullName">Nama Lengkap</label>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" style="color: #7f8c8d; font-size: 14px; margin-bottom: 8px;">Tanggal Lahir</label>
+                    <div class="date-inputs">
+                        <select id="birthDay" required>
+                            <option value="">Tanggal</option>
+                        </select>
+                        <select id="birthMonth" required>
+                            <option value="">Bulan</option>
+                            <option value="1">Januari</option>
+                            <option value="2">Februari</option>
+                            <option value="3">Maret</option>
+                            <option value="4">April</option>
+                            <option value="5">Mei</option>
+                            <option value="6">Juni</option>
+                            <option value="7">Juli</option>
+                            <option value="8">Agustus</option>
+                            <option value="9">September</option>
+                            <option value="10">Oktober</option>
+                            <option value="11">November</option>
+                            <option value="12">Desember</option>
+                        </select>
+                        <select id="birthYear" required>
+                            <option value="">Tahun</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-arrow-right me-2"></i>
+                    Mulai Konsultasi
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
@@ -353,6 +645,14 @@
                     <li class="nav-item"><a class="nav-link" href="#artikel">Artikel</a></li>
                     <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
                 </ul>
+                <!-- User Info Display -->
+                <div class="user-info ms-3" id="userInfoDisplay">
+                    <img src="" alt="User" class="user-avatar" id="userAvatar">
+                    <span class="user-name" id="userDisplayName"></span>
+                    <button class="logout-btn" onclick="handleLogout()">
+                        <i class="fas fa-sign-out-alt me-1"></i>Keluar
+                    </button>
+                </div>
             </div>
         </div>
     </nav>
@@ -478,99 +778,89 @@
     </section>
 
     <!-- Konselor Section -->
-<section id="konselor" class="py-5">
-    <div class="container">
-        <h2 class="text-center mb-5 fw-bold">Konselor Kami</h2>
-        <div class="row">
-
-            <!-- Konselor 1 -->
-            <div class="col-md-6 mb-3">
-                <div class="counselor-card" onclick="selectCounselor('Dr. Angelica Santi', 'online', 'Kecemasan & Stres')">
-                    <div class="d-flex align-items-center">
-                        <div class="me-3">
-                            <div class="rounded-circle overflow-hidden" style="width: 60px; height: 60px;">
-                                <img src="assets/ft1.jpg" alt="Dr. Angelica Santi" style="width: 100%; height: 100%; object-fit: cover;">
+    <section id="konselor" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">Konselor Kami</h2>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="counselor-card" onclick="selectCounselor('Dr. Angelica Santi', 'online', 'Kecemasan & Stres')">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <div class="rounded-circle overflow-hidden" style="width: 60px; height: 60px;">
+                                    <img src="assets/ft1.jpg" alt="Dr. Angelica Santi" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="mb-1">Dr. Angelica Santi</h5>
+                                <p class="mb-1 text-muted small">Spesialis: Kecemasan & Stres</p>
+                                <span class="status-badge status-online">Online</span>
+                            </div>
+                            <div>
+                                <i class="fas fa-star text-warning"></i> 4.9
                             </div>
                         </div>
-                        <div class="flex-grow-1">
-                            <h5 class="mb-1">Dr. Angelica Santi</h5>
-                            <p class="mb-1 text-muted small">Spesialis: Kecemasan & Stres</p>
-                            <span class="status-badge status-online">Online</span>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="counselor-card" onclick="selectCounselor('Psikolog Andi Pratama', 'online', 'Depresi & Trauma')">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <div class="rounded-circle overflow-hidden" style="width: 60px; height: 60px;">
+                                    <img src="assets/ft2.png" alt="Psikolog Andi Pratama" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="mb-1">Psikolog Andi Pratama</h5>
+                                <p class="mb-1 text-muted small">Spesialis: Depresi & Trauma</p>
+                                <span class="status-badge status-online">Online</span>
+                            </div>
+                            <div>
+                                <i class="fas fa-star text-warning"></i> 4.8
+                            </div>
                         </div>
-                        <div>
-                            <i class="fas fa-star text-warning"></i> 4.9
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="counselor-card" onclick="selectCounselor('Dinda Maharani, M.Psi', 'busy', 'Hubungan & Keluarga')">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <div class="rounded-circle overflow-hidden" style="width: 60px; height: 60px;">
+                                    <img src="assets/ft3.png" alt="Dinda Maharani" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="mb-1">Dinda Maharani, M.Psi</h5>
+                                <p class="mb-1 text-muted small">Spesialis: Hubungan & Keluarga</p>
+                                <span class="status-badge status-busy">Sibuk</span>
+                            </div>
+                            <div>
+                                <i class="fas fa-star text-warning"></i> 4.7
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="counselor-card" onclick="selectCounselor('Anandio Kusuma, S.Psi', 'online', 'Motivasi & Karir')">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <div class="rounded-circle overflow-hidden" style="width: 60px; height: 60px;">
+                                    <img src="assets/ft4.png" alt="Anandio Kusuma" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="mb-1">Anandio Kusuma, S.Psi</h5>
+                                <p class="mb-1 text-muted small">Spesialis: Motivasi & Karir</p>
+                                <span class="status-badge status-online">Online</span>
+                            </div>
+                            <div>
+                                <i class="fas fa-star text-warning"></i> 4.9
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <!-- Konselor 2 -->
-            <div class="col-md-6 mb-3">
-                <div class="counselor-card" onclick="selectCounselor('Psikolog Andi Pratama', 'online', 'Depresi & Trauma')">
-                    <div class="d-flex align-items-center">
-                        <div class="me-3">
-                            <div class="rounded-circle overflow-hidden" style="width: 60px; height: 60px;">
-                                <img src="assets/ft2.png" alt="Psikolog Andi Pratama" style="width: 100%; height: 100%; object-fit: cover;">
-                            </div>
-                        </div>
-                        <div class="flex-grow-1">
-                            <h5 class="mb-1">Psikolog Andi Pratama</h5>
-                            <p class="mb-1 text-muted small">Spesialis: Depresi & Trauma</p>
-                            <span class="status-badge status-online">Online</span>
-                        </div>
-                        <div>
-                            <i class="fas fa-star text-warning"></i> 4.8
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Konselor 3 -->
-            <div class="col-md-6 mb-3">
-                <div class="counselor-card" onclick="selectCounselor('Dinda Maharani, M.Psi', 'busy', 'Hubungan & Keluarga')">
-                    <div class="d-flex align-items-center">
-                        <div class="me-3">
-                            <div class="rounded-circle overflow-hidden" style="width: 60px; height: 60px;">
-                                <img src="assets/ft3.png" alt="Dinda Maharani" style="width: 100%; height: 100%; object-fit: cover;">
-                            </div>
-                        </div>
-                        <div class="flex-grow-1">
-                            <h5 class="mb-1">Dinda Maharani, M.Psi</h5>
-                            <p class="mb-1 text-muted small">Spesialis: Hubungan & Keluarga</p>
-                            <span class="status-badge status-busy">Sibuk</span>
-                        </div>
-                        <div>
-                            <i class="fas fa-star text-warning"></i> 4.7
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Konselor 4 -->
-            <div class="col-md-6 mb-3">
-                <div class="counselor-card" onclick="selectCounselor('Anandio Kusuma, S.Psi', 'online', 'Motivasi & Karir')">
-                    <div class="d-flex align-items-center">
-                        <div class="me-3">
-                            <div class="rounded-circle overflow-hidden" style="width: 60px; height: 60px;">
-                                <img src="assets/ft4.png " alt="Anandio Kusuma" style="width: 100%; height: 100%; object-fit: cover;">
-                            </div>
-                        </div>
-                        <div class="flex-grow-1">
-                            <h5 class="mb-1">Anandio Kusuma, S.Psi</h5>
-                            <p class="mb-1 text-muted small">Spesialis: Motivasi & Karir</p>
-                            <span class="status-badge status-online">Online</span>
-                        </div>
-                        <div>
-                            <i class="fas fa-star text-warning"></i> 4.9
-                        </div>
-                    </div>
-                </div>
-            </div>
-
         </div>
-    </div>
-</section>
-
+    </section>
 
     <!-- Video Call Section -->
     <section id="video" class="py-5 bg-light hidden">
@@ -639,132 +929,112 @@
         </div>
     </section>
 
-  <!-- Artikel Section -->
-<section id="artikel" class="py-5">
-    <div class="container">
-        <h2 class="text-center mb-5 fw-bold">Artikel Kesehatan Mental</h2>
-        <div class="row g-4">
-
-            <!-- Artikel 1 -->
-            <div class="col-md-4">
-                <div class="article-card bg-white">
-                    <div class="article-img d-flex align-items-center justify-content-center">
-                        <i class="fas fa-brain fa-4x text-white"></i>
+    <!-- Artikel Section -->
+    <section id="artikel" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">Artikel Kesehatan Mental</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="article-card bg-white">
+                        <div class="article-img d-flex align-items-center justify-content-center">
+                            <i class="fas fa-brain fa-4x text-white"></i>
+                        </div>
+                        <div class="p-3">
+                            <h5>Mengelola Stres di Tempat Kerja</h5>
+                            <p class="text-muted small">Tips praktis mengatasi tekanan kerja dan menjaga work-life balance...</p>
+                            <a href="#" class="btn btn-sm gradient-bg text-white" data-bs-toggle="modal" data-bs-target="#artikel1">Baca Selengkapnya</a>
+                        </div>
                     </div>
-                    <div class="p-3">
-                        <h5>Mengelola Stres di Tempat Kerja</h5>
-                        <p class="text-muted small">Tips praktis mengatasi tekanan kerja dan menjaga work-life balance...</p>
-                        <a href="#" class="btn btn-sm gradient-bg text-white" data-bs-toggle="modal" data-bs-target="#artikel1">Baca Selengkapnya</a>
+                </div>
+                <div class="col-md-4">
+                    <div class="article-card bg-white">
+                        <div class="article-img d-flex align-items-center justify-content-center">
+                            <i class="fas fa-heart fa-4x text-white"></i>
+                        </div>
+                        <div class="p-3">
+                            <h5>Pentingnya Self-Love dalam Kehidupan</h5>
+                            <p class="text-muted small">Belajar mencintai diri sendiri adalah kunci kebahagiaan sejati...</p>
+                            <a href="#" class="btn btn-sm gradient-bg text-white" data-bs-toggle="modal" data-bs-target="#artikel2">Baca Selengkapnya</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="article-card bg-white">
+                        <div class="article-img d-flex align-items-center justify-content-center">
+                            <i class="fas fa-sun fa-4x text-white"></i>
+                        </div>
+                        <div class="p-3">
+                            <h5>Mengatasi Kecemasan Sosial</h5>
+                            <p class="text-muted small">Cara menghadapi rasa takut dan cemas saat berinteraksi sosial...</p>
+                            <a href="#" class="btn btn-sm gradient-bg text-white" data-bs-toggle="modal" data-bs-target="#artikel3">Baca Selengkapnya</a>
+                        </div>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Artikel 2 -->
-            <div class="col-md-4">
-                <div class="article-card bg-white">
-                    <div class="article-img d-flex align-items-center justify-content-center">
-                        <i class="fas fa-heart fa-4x text-white"></i>
-                    </div>
-                    <div class="p-3">
-                        <h5>Pentingnya Self-Love dalam Kehidupan</h5>
-                        <p class="text-muted small">Belajar mencintai diri sendiri adalah kunci kebahagiaan sejati...</p>
-                        <a href="#" class="btn btn-sm gradient-bg text-white" data-bs-toggle="modal" data-bs-target="#artikel2">Baca Selengkapnya</a>
-                    </div>
+    <!-- Modal Artikel -->
+    <div class="modal fade" id="artikel1" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content p-3">
+                <div class="modal-header">
+                    <h5 class="modal-title">Mengelola Stres di Tempat Kerja</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Stres di tempat kerja adalah hal yang umum terjadi. Namun, ada beberapa cara sederhana untuk mengelolanya, seperti:</p>
+                    <ul>
+                        <li>Beristirahat sejenak di sela pekerjaan</li>
+                        <li>Mengelola prioritas pekerjaan</li>
+                        <li>Melakukan relaksasi atau pernapasan</li>
+                        <li>Menciptakan batasan (boundaries)</li>
+                    </ul>
+                    <p>Dengan strategi yang tepat, Anda bisa menjaga keseimbangan hidup dan pekerjaan.</p>
                 </div>
             </div>
-
-            <!-- Artikel 3 -->
-            <div class="col-md-4">
-                <div class="article-card bg-white">
-                    <div class="article-img d-flex align-items-center justify-content-center">
-                        <i class="fas fa-sun fa-4x text-white"></i>
-                    </div>
-                    <div class="p-3">
-                        <h5>Mengatasi Kecemasan Sosial</h5>
-                        <p class="text-muted small">Cara menghadapi rasa takut dan cemas saat berinteraksi sosial...</p>
-                        <a href="#" class="btn btn-sm gradient-bg text-white" data-bs-toggle="modal" data-bs-target="#artikel3">Baca Selengkapnya</a>
-                    </div>
-                </div>
-            </div>
-
         </div>
     </div>
-</section>
 
-<!-- ===========================
-MODAL ARTIKEL
-=========================== -->
-
-<!-- Artikel 1 Modal -->
-<div class="modal fade" id="artikel1" tabindex="-1">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content p-3">
-      <div class="modal-header">
-        <h5 class="modal-title">Mengelola Stres di Tempat Kerja</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body">
-        <p>
-          Stres di tempat kerja adalah hal yang umum terjadi. Namun, ada beberapa cara sederhana untuk mengelolanya, seperti:
-        </p>
-        <ul>
-          <li>Beristirahat sejenak di sela pekerjaan</li>
-          <li>Mengelola prioritas pekerjaan</li>
-          <li>Melakukan relaksasi atau pernapasan</li>
-          <li>Menciptakan batasan (boundaries)</li>
-        </ul>
-        <p>Dengan strategi yang tepat, Anda bisa menjaga keseimbangan hidup dan pekerjaan.</p>
-      </div>
+    <div class="modal fade" id="artikel2" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content p-3">
+                <div class="modal-header">
+                    <h5 class="modal-title">Pentingnya Self-Love dalam Kehidupan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Self-love adalah kemampuan untuk mencintai dan menghargai diri sendiri tanpa syarat. Ini penting untuk:</p>
+                    <ul>
+                        <li>Meningkatkan kesehatan mental</li>
+                        <li>Mengurangi kecemasan dan stres</li>
+                        <li>Meningkatkan kepercayaan diri</li>
+                        <li>Membangun hubungan yang lebih sehat</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
-</div>
 
-<!-- Artikel 2 Modal -->
-<div class="modal fade" id="artikel2" tabindex="-1">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content p-3">
-      <div class="modal-header">
-        <h5 class="modal-title">Pentingnya Self-Love dalam Kehidupan</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body">
-        <p>
-          Self-love adalah kemampuan untuk mencintai dan menghargai diri sendiri tanpa syarat. Ini penting untuk:
-        </p>
-        <ul>
-          <li>Meningkatkan kesehatan mental</li>
-          <li>Mengurangi kecemasan dan stres</li>
-          <li>Meningkatkan kepercayaan diri</li>
-          <li>Membangun hubungan yang lebih sehat</li>
-        </ul>
-      </div>
+    <div class="modal fade" id="artikel3" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content p-3">
+                <div class="modal-header">
+                    <h5 class="modal-title">Mengatasi Kecemasan Sosial</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Kecemasan sosial dapat muncul saat berinteraksi dengan orang lain. Beberapa cara untuk menguranginya yaitu:</p>
+                    <ul>
+                        <li>Berlatih berbicara perlahan</li>
+                        <li>Mempersiapkan diri sebelum bertemu orang baru</li>
+                        <li>Mengelola pikiran negatif</li>
+                        <li>Meningkatkan kepercayaan diri secara bertahap</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
-</div>
-
-<!-- Artikel 3 Modal -->
-<div class="modal fade" id="artikel3" tabindex="-1">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content p-3">
-      <div class="modal-header">
-        <h5 class="modal-title">Mengatasi Kecemasan Sosial</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body">
-        <p>
-          Kecemasan sosial dapat muncul saat berinteraksi dengan orang lain. Beberapa cara untuk menguranginya yaitu:
-        </p>
-        <ul>
-          <li>Berlatih berbicara perlahan</li>
-          <li>Mempersiapkan diri sebelum bertemu orang baru</li>
-          <li>Mengelola pikiran negatif</li>
-          <li>Meningkatkan kepercayaan diri secara bertahap</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</div>
-
 
     <!-- Tentang Section -->
     <section id="tentang" class="py-5 bg-light">
@@ -772,7 +1042,7 @@ MODAL ARTIKEL
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-4">
                     <h2 class="fw-bold mb-4">Tentang Tenangin.id</h2>
-                    <p class="lead">Tenang.id adalah platform konsultasi psikologi gratis yang dirancang sebagai ruang aman bagi siapa saja yang membutuhkan tempat bercerita, berkonsultasi, atau sekadar mencari ketenangan.</p>
+                    <p class="lead">Tenangin.id adalah platform konsultasi psikologi gratis yang dirancang sebagai ruang aman bagi siapa saja yang membutuhkan tempat bercerita, berkonsultasi, atau sekadar mencari ketenangan.</p>
                     <h5 class="mt-4 mb-3">Kenapa Tenangin.id Hadir?</h5>
                     <ul class="list-unstyled">
                         <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Membantu masyarakat yang kesulitan biaya untuk konsultasi profesional</li>
@@ -803,7 +1073,7 @@ MODAL ARTIKEL
         <div class="container">
             <div class="row">
                 <div class="col-md-4 mb-4">
-                    <h5 class="mb-3"><i class="fas fa-heart-pulse me-2"></i>Tenangi.id</h5>
+                    <h5 class="mb-3"><i class="fas fa-heart-pulse me-2"></i>Tenangin.id</h5>
                     <p class="small">Platform Konsultasi Psikologi Gratis untuk kesehatan mental Anda</p>
                 </div>
                 <div class="col-md-4 mb-4">
@@ -833,7 +1103,147 @@ MODAL ARTIKEL
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
     <script>
-        // State Management
+        // ========== LOGIN & AUTH MANAGEMENT ==========
+        let userData = {
+            isLoggedIn: false,
+            name: '',
+            email: '',
+            picture: '',
+            birthDate: ''
+        };
+
+        // Initialize Date Selects
+        function initializeDateSelects() {
+            const daySelect = document.getElementById('birthDay');
+            const yearSelect = document.getElementById('birthYear');
+            
+            // Populate days (1-31)
+            for (let i = 1; i <= 31; i++) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = i;
+                daySelect.appendChild(option);
+            }
+            
+            // Populate years (current year - 100 to current year - 13)
+            const currentYear = new Date().getFullYear();
+            for (let i = currentYear - 13; i >= currentYear - 100; i--) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = i;
+                yearSelect.appendChild(option);
+            }
+        }
+
+        // Handle Google Sign In
+        function handleGoogleSignIn() {
+            // Simulate Google OAuth - In production, you would use actual Google Sign-In API
+            // For demo purposes, we'll create a mock user
+            const mockUser = {
+                name: 'Pengguna Google',
+                email: 'user@gmail.com',
+                picture: 'https://ui-avatars.com/api/?name=User&background=e74c3c&color=fff&size=128'
+            };
+            
+            // Show profile form
+            document.getElementById('googleSignInSection').style.display = 'none';
+            document.getElementById('profileForm').classList.add('active');
+            
+            // Pre-fill name if available
+            document.getElementById('fullName').value = mockUser.name;
+            
+            // Store partial user data
+            userData.email = mockUser.email;
+            userData.picture = mockUser.picture;
+        }
+
+        // Handle Profile Form Submit
+        function handleProfileSubmit(event) {
+            event.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const birthDay = document.getElementById('birthDay').value;
+            const birthMonth = document.getElementById('birthMonth').value;
+            const birthYear = document.getElementById('birthYear').value;
+            
+            if (!fullName || !birthDay || !birthMonth || !birthYear) {
+                alert('Mohon lengkapi semua data');
+                return;
+            }
+            
+            // Complete user data
+            userData.name = fullName;
+            userData.birthDate = `${birthYear}-${birthMonth.padStart(2, '0')}-${birthDay.padStart(2, '0')}`;
+            userData.isLoggedIn = true;
+            
+            // If no picture from Google, create avatar
+            if (!userData.picture) {
+                userData.picture = `https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=e74c3c&color=fff&size=128`;
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('userData', JSON.stringify(userData));
+            
+            // Hide login overlay
+            hideLoginOverlay();
+            
+            // Show user info in navbar
+            displayUserInfo();
+            
+            // Welcome message
+            setTimeout(() => {
+                alert(`Selamat datang, ${userData.name}! Silakan pilih layanan yang Anda butuhkan.`);
+            }, 500);
+        }
+
+        // Hide Login Overlay
+        function hideLoginOverlay() {
+            const overlay = document.getElementById('loginOverlay');
+            overlay.style.animation = 'fadeOut 0.4s ease';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 400);
+        }
+
+        // Display User Info
+        function displayUserInfo() {
+            document.getElementById('userAvatar').src = userData.picture;
+            document.getElementById('userDisplayName').textContent = userData.name;
+            document.getElementById('userInfoDisplay').classList.add('active');
+        }
+
+        // Handle Logout
+        function handleLogout() {
+            if (confirm('Apakah Anda yakin ingin keluar?')) {
+                userData = {
+                    isLoggedIn: false,
+                    name: '',
+                    email: '',
+                    picture: '',
+                    birthDate: ''
+                };
+                localStorage.removeItem('userData');
+                localStorage.removeItem('chatHistory');
+                localStorage.removeItem('selectedCounselor');
+                
+                // Reload page
+                location.reload();
+            }
+        }
+
+        // Check if user is already logged in
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem('userData');
+            if (savedUser) {
+                userData = JSON.parse(savedUser);
+                if (userData.isLoggedIn) {
+                    hideLoginOverlay();
+                    displayUserInfo();
+                }
+            }
+        }
+
+        // ========== ORIGINAL FUNCTIONS ==========
         let isAnonymous = true;
         let selectedCounselor = null;
         let chatHistory = [];
@@ -842,8 +1252,10 @@ MODAL ARTIKEL
         let callTimer = null;
         let callSeconds = 0;
 
-        // Initialize from localStorage
         function initApp() {
+            initializeDateSelects();
+            checkLoginStatus();
+            
             const savedChat = localStorage.getItem('chatHistory');
             if (savedChat) {
                 chatHistory = JSON.parse(savedChat);
@@ -851,16 +1263,13 @@ MODAL ARTIKEL
             }
         }
 
-        // Navigation
         function showSection(sectionId) {
-            // Sembunyikan section chat dan video
             const chatSection = document.getElementById('chat');
             const videoSection = document.getElementById('video');
             
             if (chatSection) chatSection.classList.add('hidden');
             if (videoSection) videoSection.classList.add('hidden');
             
-            // Jika kembali ke home, scroll ke hero
             if (sectionId === 'home') {
                 const heroSection = document.getElementById('home');
                 if (heroSection) {
@@ -873,7 +1282,6 @@ MODAL ARTIKEL
                 videoSection.classList.remove('hidden');
                 videoSection.scrollIntoView({ behavior: 'smooth' });
             } else {
-                // Untuk section lainnya (layanan, konselor, artikel, tentang)
                 const targetSection = document.getElementById(sectionId);
                 if (targetSection) {
                     targetSection.scrollIntoView({ behavior: 'smooth' });
@@ -881,7 +1289,6 @@ MODAL ARTIKEL
             }
         }
 
-        // Counselor Selection
         function selectCounselor(name, status, specialty) {
             if (status === 'busy') {
                 alert('Konselor sedang sibuk. Anda akan masuk antrian.');
@@ -894,21 +1301,16 @@ MODAL ARTIKEL
             document.getElementById('chatInput').disabled = false;
             document.getElementById('sendBtn').disabled = false;
             
-            // Clear placeholder
             const chatMessages = document.getElementById('chatMessages');
             chatMessages.innerHTML = '';
             
-            // Add welcome message
-            addMessage('counselor', `Halo! Saya ${name}, ${specialty}. Ada yang bisa saya bantu hari ini?`);
+            addMessage('counselor', `Halo ${userData.name}! Saya ${name}, ${specialty}. Ada yang bisa saya bantu hari ini?`);
             
-            // Show chat section
             showSection('chat');
             
-            // Save to localStorage
             localStorage.setItem('selectedCounselor', JSON.stringify(selectedCounselor));
         }
 
-        // Chat Functions
         function toggleAnonymous() {
             isAnonymous = !isAnonymous;
             document.getElementById('anonStatus').textContent = isAnonymous ? 'Mode Anonim' : 'Mode Identitas';
@@ -923,7 +1325,6 @@ MODAL ARTIKEL
                 addMessage('user', message);
                 input.value = '';
                 
-                // Simulate counselor typing
                 setTimeout(() => {
                     const responses = [
                         'Saya mengerti perasaan Anda. Bisakah Anda ceritakan lebih lanjut?',
@@ -951,7 +1352,6 @@ MODAL ARTIKEL
             chatMessages.appendChild(messageDiv);
             chatMessages.scrollTop = chatMessages.scrollHeight;
             
-            // Save to history
             chatHistory.push({ type, text, timestamp: Date.now() });
             localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
         }
@@ -980,7 +1380,6 @@ MODAL ARTIKEL
             }
         }
 
-        // Video Call Functions
         function startVideoCall() {
             document.getElementById('videoQueue').classList.add('hidden');
             document.getElementById('videoRoom').classList.remove('hidden');
@@ -992,7 +1391,6 @@ MODAL ARTIKEL
             
             document.getElementById('anonModeVC').textContent = isAnonymous ? 'Anonim' : 'Identitas Asli';
             
-            // Start call timer
             callSeconds = 0;
             callTimer = setInterval(() => {
                 callSeconds++;
@@ -1026,12 +1424,21 @@ MODAL ARTIKEL
             }
         }
 
-        // Event Listeners
         document.getElementById('chatInput').addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
                 sendMessage();
             }
         });
+
+        // Add fadeOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
 
         // Initialize app
         initApp();
